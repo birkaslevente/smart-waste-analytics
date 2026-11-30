@@ -26,9 +26,9 @@ Indicators to model:
 
 ## Deliverables
 
-- This GitHub repository
-- Project report (format to be confirmed with the teacher)
-- Presentation
+- This GitHub repository (code, data and documentation)
+- Project report (submitted as a separate document that links to this repository)
+- Presentation (uploaded separately; presented on 30 November 2026)
 
 ## Data sources
 
@@ -82,12 +82,12 @@ flowchart LR
 | 2a. Clean waste (done) | B | 3 of the UNSD Excel files | `cleaning_waste_datasets.ipynb` → `municipal_waste_collected_clean.csv`, `municipal_waste_recycled_pct_clean.csv`, `municipal_waste_treatment_latest_clean.csv` |
 | 2b. Clean population (done) | C | The 2 WPP population files | `cleaning_population.ipynb` → `population_clean.csv` (1950–2100), `country_region_lookup.csv`, `population_unmatched_countries.csv` |
 | 3. Join (done) | A | B's and C's CSVs | `merging_datasets.ipynb` → `panel_country_year.csv`, `treatment_latest_joined.csv`. Plus `run_pipeline.py`, which reruns steps 2–3 with one command |
-| 4a. Analyse population vs waste | D | `panel_country_year.csv` | Notebook: data quality, correlation, regression, with charts and explanations |
-| 4b. Analyse waste management | E | `panel_country_year.csv`, `treatment_latest_joined.csv`, `population_clean.csv` | Notebook: recycling / incineration / landfilling by region, recycling trend, waste projection to 2030 and 2050 |
-| 4c. Dashboard | F | `panel_country_year.csv`, `treatment_latest_joined.csv`, `population_clean.csv` | Interactive Plotly dashboard (map, country picker, region comparison) |
-| 5. Report and slides | Everybody | Results of steps 2–4 | Each person writes their report section and 2 slides. B puts the report together, C the presentation |
+| 4a. Analyse population vs waste (done) | D | `panel_country_year.csv` | `package_D_analysis.ipynb` (repository root): data quality, correlation, simple and multiple regression. Tables and figures are written to `package_D/outputs/` |
+| 4b. Analyse waste management (notebook not in the repository yet) | E | `panel_country_year.csv`, `treatment_latest_joined.csv`, `population_clean.csv` | Notebook: recycling / incineration / landfilling by region, recycling trend, waste projection to 2030 and 2050 |
+| 4c. Dashboard (done) | F | `panel_country_year.csv`, `treatment_latest_joined.csv`, `population_clean.csv` | `dashboard/app.py`: Streamlit + Plotly dashboard (map, country picker, region comparison, population to 2100) |
+| 5. Report and slides (done) | Everybody | Results of steps 2–4 | Each person writes their report section and 2 slides. B puts the report together, C the presentation |
 
-The notebooks are in `team2_waste_data/scripts/`, all CSVs in `team2_waste_data/processed/`.
+The data notebooks are in `team2_waste_data/scripts/`, all CSVs in `team2_waste_data/processed/`.
 
 ## Which file to use (D, E, F)
 
@@ -179,6 +179,7 @@ smart-waste-analytics/
   WORK_SPLIT.md            who does what
   requirements.txt         Python packages for the whole project
   run_pipeline.py          rebuilds all cleaned and joined data with one command
+  package_D_analysis.ipynb D: data quality, correlation, regression (writes to package_D/outputs/, not committed)
   team2_waste_data/
     README.md              detailed notes on every raw file (sources, units, known problems)
     raw/                   original downloads, never edited by hand
@@ -186,12 +187,10 @@ smart-waste-analytics/
     processed/             cleaned and joined CSVs (committed, so you can use them without running anything)
     sources/               snapshot of the UNSD web page
   dashboard/               interactive Streamlit dashboard (app.py), see "How to open the dashboard"
-  outputs/                 figures (created by the code, not committed)
-  report/                  report sections
-  presentation/            slides
+  report/                  report section A (data sources, integration, pipeline) and its figure
 ```
 
-Analysis notebooks (D, E) and the dashboard (F) can go in `team2_waste_data/scripts/` next to the others, or in a new `notebooks/` / `dashboard/` folder. Just read the CSVs from `team2_waste_data/processed/`.
+Every analysis reads its input only from `team2_waste_data/processed/`.
 
 ## Who does what
 
