@@ -1,6 +1,6 @@
 # Team 2 — Work split
 
-Same content as `work_split.xlsx`.
+Final split of the work, with the name of each package owner.
 
 **What we do:** We study how population size and growth relate to municipal waste, how recycling, incineration and landfilling differ between world regions, and what UN population projections suggest for future waste.
 
@@ -17,11 +17,11 @@ Same content as `work_split.xlsx`.
 | Package | Topic | Format | Extra role | Name |
 | --- | --- | --- | --- | --- |
 | A | Repository, pipeline, joining the data | Notebook or .py | Reviews and merges all pull requests | Birkás Levente |
-| B | Cleaning the waste data | Notebook or .py | Report editor |  |
-| C | Cleaning the population data, matching countries | Notebook or .py | Presentation coordinator |  |
-| D | Data quality, correlation, regression | Notebook | — |  |
-| E | Waste-management trends, regions, projection | Notebook | — |  |
-| F | Interactive dashboard | Notebook (Plotly) or .py app (Dash or Streamlit) | Live demo in the presentation |  |
+| B | Cleaning the waste data | Notebook or .py | Report editor | Yusupov Abbosbek |
+| C | Cleaning the population data, matching countries | Notebook or .py | Presentation coordinator | Islam Md Shajedul |
+| D | Data quality, correlation, regression | Notebook | — | Elkerch Mohamed Amine |
+| E | Waste-management trends, regions, projection | Notebook | — | Boakye Anthony |
+| F | Interactive dashboard | Notebook (Plotly) or .py app (Dash or Streamlit) | Live demo in the presentation | Bouattour Rayen |
 
 **Research question (proposal, decide at the first meeting):** How are population size and growth related to municipal waste, how do recycling, incineration and landfilling differ between world regions, and what do the UN population projections suggest for future waste?
 
